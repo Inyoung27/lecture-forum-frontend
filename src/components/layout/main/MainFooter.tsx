@@ -9,12 +9,12 @@ const FooterContainer = styled.footer`
     align-items: center;
 `;
 
-
 function MainFooter() {
     return (
         <FooterContainer>
-        <p>Copyright 2026 My Website</p>
-    </FooterContainer>
+            <p>Copyright 2026 My Website</p>
+        </FooterContainer>
     );
 }
+
 export default MainFooter;
