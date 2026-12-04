@@ -9,6 +9,11 @@ const fetchCategoryList = async (): Promise<Category[]> => {
     return response.data.data;
 }
 
+const fetchCategoryById = async (id: number):Promise<Category> => {
+    const response = await axiosInstance.get(`/admin/category/${id}`);
+    return response.data.data;
+}
+
 const createCategory = async (input: AdminCreateCategoryInputType): Promise<Category> => {
     const response = await axiosInstance.post("/admin/category", input);
     return response.data.data;
@@ -22,6 +27,7 @@ const toggleCategoryStatus = async (id: number):Promise<Category> => {
 
 export default {
     fetchCategoryList,
+    fetchCategoryById,
     createCategory,
     toggleCategoryStatus,
 };
