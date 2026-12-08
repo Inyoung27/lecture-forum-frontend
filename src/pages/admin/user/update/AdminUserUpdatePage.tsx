@@ -33,6 +33,7 @@ function AdminUserUpdatePage() {
         handleSubmit,
         setError,
         setValues,
+        setValue,
         formState: { errors, isSubmitting },
     } = useForm<AdminUpdateUserInputType>({
         resolver: zodResolver(adminUpdateUserSchema),
@@ -77,9 +78,17 @@ function AdminUserUpdatePage() {
                 ...etc,
                 password: prevPW !== "" ? prevPW : undefined,
             };
-            await adminUserApi.updateUser(Number(id), sendData);
+            const user = await adminUserApi.updateUser(Number(id), sendData);
             alert("사용자 정보 수정이 완료되었습니다.");
-            navigate("/admin/user");
+            // setValue("password", "");   // 업데이트가 끝났으니, 지금 입력된 것들이 최신이라고 치고 진행
+            setValues({
+                password: "",
+                nickname: user.nickname,
+                email: user.email,
+                phoneNumber: user.phoneNumber,
+                gender: user.gender,
+                role: user.role,
+            });
         } catch (error) {
             console.log(error);
             setError("root", { message: "사용자 정보 수정이 실패 되었습니다." });
