@@ -1,3 +1,5 @@
+import type { OptionType } from "../components/common/select/SelectGroup.tsx";
+
 export type User = {
     id: number;
     createdAt: Date;
@@ -24,9 +26,19 @@ export const GenderType = {
 
 export type GenderType = (typeof GenderType)[keyof typeof GenderType];
 
+export const genderOptions: OptionType[] = [
+    { text: "남자", value: GenderType.MALE },
+    { text: "여자", value: GenderType.FEMALE },
+];
+
 export const RoleType = {
     USER: "USER",
     ADMIN: "ADMIN",
 } as const;
 
 export type RoleType = (typeof RoleType)[keyof typeof RoleType];
+
+export const roleOptions: OptionType[] = [
+    { text: "관리자", value: RoleType.ADMIN },
+    { text: "사용자", value: RoleType.USER },
+];
