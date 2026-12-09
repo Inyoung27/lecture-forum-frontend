@@ -59,6 +59,7 @@ function AdminUserListPage() {
         // 사용자의 스크롤을 이동시키는 명령 => 브라우저에게 명령을 내리는건 window에 들어있음
         window.scrollTo({ top: 0, behavior: "smooth" });
 
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         loadList().then(() => {});
     }, [page, loadList]);
 
