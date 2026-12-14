@@ -86,6 +86,7 @@ const router = createBrowserRouter([
                 loader: userLoader,
                 children: [
                     { path: "create/:categoryId", element: <PostCreatePage /> },
+                    { path: "update/:id", element: <PostDetailPage />},
                     { path: ":id", element: <PostDetailPage /> },
                 ],
             },
