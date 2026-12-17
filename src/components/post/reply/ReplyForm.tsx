@@ -12,7 +12,7 @@ type Props = {
 };
 
 function ReplyForm({ postId, loadReplyList }: Props) {
-    // 댓글 등록을 이 안에서 구현할텐데 필요한 값을 postId가 필요함
+    // 댓글 등록을 이 안에서 구현할텐데 필요한 값은 postId가 필요함
 
     const {
         register,
@@ -31,7 +31,7 @@ function ReplyForm({ postId, loadReplyList }: Props) {
             alert("댓글 등록 중 오류가 발생했습니다.");
             console.log(error);
         }
-    }
+    };
 
     return (
         <StyledReplyForm onSubmit={handleSubmit(onSubmit)}>
