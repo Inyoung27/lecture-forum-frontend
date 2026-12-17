@@ -4,6 +4,7 @@ import replyApi from "../../api/user/replyApi.ts";
 import { ReplyContainer, ReplyTitle } from "../../styles/ReplyStyles.tsx";
 import { LuMessageSquare } from "react-icons/lu";
 import ReplyForm from "./reply/ReplyForm.tsx";
+import type { PaginationResponseType } from "../../types/common.type.ts";
 
 type Props = {
     postId: number;
@@ -23,28 +24,31 @@ function PostReply({ postId }: Props) {
     const [list, setList] = useState<Reply[]>([]);
     const [total, setTotal] = useState(0);
 
+    const loadReplyList: () => Promise<void> = async (): Promise<void> => {
+        try {
+            const result: PaginationResponseType<Reply> = await replyApi.fetchReplyList(postId, page, SIZE);
+            setList(result.list);
+            setTotal(result.total);
+            setPage(result.page);
+        } catch (error) {
+            console.log(error);
+        }
+    };
+
     useEffect(() => {
-        const loadReplyList = async () => {
-            try {
-                const result = await replyApi.fetchReplyList(postId, page, SIZE);
-                setList(result.list);
-                setTotal(result.total);
-                setPage(result.page);
-            } catch (error) {
-                console.log(error);
-            }
-        };
-       loadReplyList().then(() => {});
-    }, [])
-    
-    return <ReplyContainer>
-        <ReplyTitle>
-            <LuMessageSquare size={20} />
-            댓글 <span className={"count"}>{total}</span>
-        </ReplyTitle>
+        loadReplyList().then(() => {});
+    }, []);
 
-        <ReplyForm postId={postId}/>
-    </ReplyContainer>;
-}
+    return (
+        <ReplyContainer>
+            <ReplyTitle>
+                <LuMessageSquare size={20} />
+                댓글 <span className={"count"}>{total}</span>
+            </ReplyTitle>
 
-export default PostReply;
+            <ReplyForm postId={postId} loadReplyList={loadReplyList} />
+        </ReplyContainer>
+    );
+
+
+    export default PostReply;
