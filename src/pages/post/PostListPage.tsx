@@ -9,15 +9,15 @@ import {
     PostPageHeader,
     PostTitle,
 } from "../../styles/PostStyles.tsx";
-import type { Post } from "../../types/post.type.ts";
 import { useEffect, useState } from "react";
+import type { Post } from "../../types/post.type.ts";
 import postApi from "../../api/user/postApi.ts";
 import Pagination from "../../components/common/pagination/Pagination.tsx";
 
 function PostListPage() {
     // /category/:id
     const { id: categoryId } = useParams<{ id: string }>();
-    const [ searchParams, setSearchParams] = useSearchParams();
+    const [searchParams, setSearchParams] = useSearchParams();
     const page = Number(searchParams.get("page")) || 1;
     const SIZE = 20;
 
@@ -26,14 +26,14 @@ function PostListPage() {
 
     useEffect(() => {
         const loadList = async () => {
-        try {
-            const result = await postApi.fetchPostList(Number(categoryId), page, SIZE);
-            setList(result.list);
-            setTotal(result.total);
-        } catch (error) {
-            console.log(error);
-            alert("게시글을 불러오는 중 오류가 발생되었습니다.")
-        }
+            try {
+                const result = await postApi.fetchPostList(Number(categoryId), page, SIZE);
+                setList(result.list);
+                setTotal(result.total);
+            } catch (error) {
+                console.log(error);
+                alert("게시글 불러오는 중 오류가 발생되었습니다.");
+            }
         };
 
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -52,7 +52,7 @@ function PostListPage() {
                     게시판 <small>총 {total}개의 글</small>
                 </PostTitle>
                 <Button
-                    color="primary"
+                    color={"primary"}
                     variant={"contained"}
                     as={Link}
                     to={`/post/create/${categoryId}`}>
@@ -81,7 +81,11 @@ function PostListPage() {
                             <tr key={item.id}>
                                 <BoardTd>{item.id}</BoardTd>
                                 <BoardTd className={"title-cell"}>
-                                    <Link to={`/post/${item.id}`}>{item.title}</Link>
+                                    <Link to={`/post/${item.id}`}>
+                                        {item.title}{" "}
+                                        {item._count &&
+                                            `(${item._count.replies} / ${item._count.votes})`}
+                                    </Link>
                                 </BoardTd>
                                 <BoardTd>{item.user && item.user.nickname}</BoardTd>
                                 <BoardTd>
