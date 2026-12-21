@@ -6,9 +6,9 @@ import { IoMoon, IoSunny } from "react-icons/io5";
 import { useThemeStore } from "../../../stores/themeStore.ts";
 import { useAuthStore } from "../../../stores/authStore.ts";
 import { RoleType } from "../../../types/user.type.ts";
-import { FiSettings } from "react-icons/fi";
-import type { Category } from "../../../types/category.type.ts";
+import { FiSettings, FiUser } from "react-icons/fi";
 import { useEffect, useState } from "react";
+import type { Category } from "../../../types/category.type.ts";
 import categoryApi from "../../../api/user/categoryApi.ts";
 
 const HeaderContainer = styled.header`
@@ -67,8 +67,8 @@ function MainHeader() {
     const { isLoggedIn, user, logout } = useAuthStore();
 
     const [list, setList] = useState<Category[]>([]);
-    // 지금까지 했었던 loading state는 필수적으로 처리해야 되는 건 아님.
-    // 사용자에세 '불러오는 중'을 나타내주기 위해서 있었던 state
+    // 지금까지 했었던 loading state는 필수적으로 처리해야되는 건 아님.
+    // 사용자에게 '불러오는 중'을 표기하기 위해서 있었던 state
 
     useEffect(() => {
         const loadList = async () => {
@@ -92,7 +92,7 @@ function MainHeader() {
                 </Logo>
 
                 <Nav>
-                    {list.map((item) => (
+                    {list.map(item => (
                         <NavItem key={item.id} to={`/category/${item.id}`}>
                             {item.name}
                         </NavItem>
@@ -106,9 +106,16 @@ function MainHeader() {
                         onClick={onChangeTheme}>
                         {theme === "light" ? <IoSunny size={20} /> : <IoMoon size={20} />}
                     </Button>
-                    {isLoggedIn ? (
+                    {isLoggedIn && user ? (
                         <>
-                            {user && user.role === RoleType.ADMIN && (
+                            <Button
+                                color={"primary"}
+                                variant={"icon"}
+                                as={Link}
+                                to={"/mypage/update-user"}>
+                                <FiUser size={20} />
+                            </Button>
+                            {user.role === RoleType.ADMIN && (
                                 <Button color={"primary"} variant={"icon"} as={Link} to={"/admin"}>
                                     <FiSettings size={20} />
                                 </Button>
