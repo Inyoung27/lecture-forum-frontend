@@ -1,7 +1,6 @@
 import { useNavigate, useParams } from "react-router";
 import { useEffect, useState } from "react";
 import type { Inquiry } from "../../../../types/inquiry.type.ts";
-import inquiryApi from "../../../../api/user/inquiryApi.ts";
 import adminInquiryApi from "../../../../api/admin/adminInquiryApi.ts";
 import {
     DetailContent,
@@ -11,7 +10,6 @@ import {
     PostInfo,
     PostTitle,
 } from "../../../../styles/PostStyles.tsx";
-import { AnswerBox, AnswerHeader } from "../../../../styles/InquiryStyles.tsx";
 import { AdminButtonGroup } from "../../../../styles/AdminStyles.tsx";
 import Button from "../../../../components/common/button/Button.tsx";
 import AdminInquiryAnswerForm from "../../../../components/inquiry/AdminInquiryAnswerForm.tsx";
@@ -22,6 +20,7 @@ function AdminInquiryDetailPage() {
     const navigate = useNavigate();
 
     const [inquiry, setInquiry] = useState<Inquiry | null>(null);
+    const [isEdit, setIsEdit] = useState(false);
 
     const loadInquiry = async () => {
         const parseId = Number(inquiryId);
@@ -71,10 +70,19 @@ function AdminInquiryDetailPage() {
                             답변이 이미 달렸다면 답변 내용이 출력될 수 있도록 함
                 */}
 
-                {inquiry.answer ? (
-                    <AdminInquiryAnswerBox inquiry={inquiry} />
+                {inquiry.answer && !isEdit ? (
+                    <AdminInquiryAnswerBox
+                        inquiry={inquiry}
+                        loadInquiry={loadInquiry}
+                        setIsEdit={setIsEdit}
+                    />
                 ) : (
-                    <AdminInquiryAnswerForm inquiry={inquiry} loadInquiry={loadInquiry} />
+                    <AdminInquiryAnswerForm
+                        inquiry={inquiry}
+                        loadInquiry={loadInquiry}
+                        isEdit={isEdit}
+                        setIsEdit={setIsEdit}
+                    />
                 )}
 
                 <AdminButtonGroup $align={"right"}>
